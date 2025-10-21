@@ -1,8 +1,7 @@
-package org.example.ssakssakmeal.userInfo.Service
+package org.example.ssakssakmeal.userIO.userInfo.Service
 
-import org.example.ssakssakmeal.repository.UserInfoRepository
-import org.example.ssakssakmeal.userInfo.UserInfoController
-import org.example.ssakssakmeal.userInfo.dto.GetSchoolInfoResponseDto
+import org.example.ssakssakmeal.userIO.repository.UserInfoRepository
+import org.example.ssakssakmeal.userIO.userInfo.dto.GetSchoolInfoResponseDto
 import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Service
 

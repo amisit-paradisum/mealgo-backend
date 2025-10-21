@@ -1,6 +1,6 @@
-package org.example.ssakssakmeal.auth
+package org.example.ssakssakmeal.userIO.auth
 
-import org.example.ssakssakmeal.auth.dto.SignResponseDto
+import org.example.ssakssakmeal.userIO.auth.dto.SignResponseDto
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping

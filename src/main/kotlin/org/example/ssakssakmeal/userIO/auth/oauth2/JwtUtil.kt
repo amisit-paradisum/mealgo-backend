@@ -1,8 +1,9 @@
-package org.example.ssakssakmeal.auth.oauth2
+package org.example.ssakssakmeal.userIO.auth.oauth2
 
 import io.jsonwebtoken.*
 import io.jsonwebtoken.security.Keys
 import jakarta.annotation.PostConstruct
+import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
 import org.springframework.beans.factory.annotation.Value
@@ -13,7 +14,7 @@ import javax.crypto.SecretKey
 
 @Component
 class JwtUtil {
-    private val logger: org.slf4j.Logger? = LoggerFactory.getLogger(JwtUtil::class.java)
+    private val logger: Logger? = LoggerFactory.getLogger(JwtUtil::class.java)
 
     @Value("\${jwt.secret}")
     lateinit var secret: String
@@ -37,7 +38,7 @@ class JwtUtil {
             .setSubject(userId)
             .setIssuedAt(nowDate)
             .setExpiration(expiryDate)
-            .signWith(key, io.jsonwebtoken.SignatureAlgorithm.HS256)
+            .signWith(key, SignatureAlgorithm.HS256)
             .compact()
     }
     fun createRefreshExpireDate(): Date{

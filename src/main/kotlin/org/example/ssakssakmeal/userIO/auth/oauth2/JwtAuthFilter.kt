@@ -1,4 +1,4 @@
-package org.example.ssakssakmeal.auth.oauth2
+package org.example.ssakssakmeal.userIO.auth.oauth2
 
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest

@@ -1,4 +1,4 @@
-package org.example.ssakssakmeal.userInfo.dto
+package org.example.ssakssakmeal.userIO.userInfo.dto
 
 class GetSchoolInfoResponseDto (
     val schoolId: String = "",

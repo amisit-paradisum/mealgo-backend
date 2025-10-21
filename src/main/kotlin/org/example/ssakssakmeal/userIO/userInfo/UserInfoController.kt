@@ -1,11 +1,8 @@
-package org.example.ssakssakmeal.userInfo
+package org.example.ssakssakmeal.userIO.userInfo
 
-import com.nimbusds.openid.connect.sdk.claims.UserInfo
-import org.example.ssakssakmeal.userInfo.dto.GetSchoolInfoResponseDto
+import org.example.ssakssakmeal.userIO.userInfo.dto.GetSchoolInfoResponseDto
 import org.springframework.http.ResponseEntity
-import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 

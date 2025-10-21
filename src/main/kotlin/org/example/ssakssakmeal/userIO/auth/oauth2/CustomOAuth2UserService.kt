@@ -1,6 +1,6 @@
-package org.example.ssakssakmeal.auth.oauth2
+package org.example.ssakssakmeal.userIO.auth.oauth2
 
-import org.example.ssakssakmeal.repository.UserInfoRepository
+import org.example.ssakssakmeal.userIO.repository.UserInfoRepository
 import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest
 import org.springframework.security.oauth2.core.user.OAuth2User

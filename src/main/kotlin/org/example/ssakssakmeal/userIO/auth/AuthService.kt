@@ -1,11 +1,11 @@
-package org.example.ssakssakmeal.auth
+package org.example.ssakssakmeal.userIO.auth
 
-import org.example.ssakssakmeal.Entities.UserInfoEntity
-import org.example.ssakssakmeal.auth.dto.SignResponseDto
-import org.example.ssakssakmeal.auth.entity.RefreshTokenEntity
-import org.example.ssakssakmeal.auth.oauth2.JwtUtil
-import org.example.ssakssakmeal.auth.repository.RefreshTokenRepository
-import org.example.ssakssakmeal.repository.UserInfoRepository
+import org.example.ssakssakmeal.userIO.entities.UserInfoEntity
+import org.example.ssakssakmeal.userIO.auth.dto.SignResponseDto
+import org.example.ssakssakmeal.userIO.auth.entity.RefreshTokenEntity
+import org.example.ssakssakmeal.userIO.auth.oauth2.JwtUtil
+import org.example.ssakssakmeal.userIO.auth.repository.RefreshTokenRepository
+import org.example.ssakssakmeal.userIO.repository.UserInfoRepository
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
