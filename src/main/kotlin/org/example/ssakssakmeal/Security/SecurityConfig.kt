@@ -29,7 +29,7 @@ class SecurityConfig(
                 it.requestMatchers("/match-wait").permitAll()
                 it.requestMatchers("/dedicated/**").permitAll()
                 it.requestMatchers("/index.html").permitAll()
-                it.requestMatchers("/login").permitAll()
+                it.requestMatchers("/login/**").permitAll()
                     .anyRequest().authenticated()
             }
             .addFilterBefore(JwtAuthFilter(jwtProvider), UsernamePasswordAuthenticationFilter::class.java)

@@ -22,4 +22,6 @@ class UserInfoEntity(
     var grade: Int? = null
     @Column(name = "class-vlaue")
     var class_value: Int? = null
+    @Column(name = "school_name")
+    var schoolName:String? = null//todo: 노션에 추가 기재
 }
