@@ -3,7 +3,6 @@ package org.example.ssakssakmeal.Entities
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
-import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.Table
 import java.time.OffsetDateTime
@@ -14,7 +13,7 @@ data class Review(
     @Id
     @GeneratedValue
     @Column(nullable = false)
-    val id: Int,
+    val id: Int = 0,
 
     @Column("user_id", length = 100, nullable = false)
     val userId: String,

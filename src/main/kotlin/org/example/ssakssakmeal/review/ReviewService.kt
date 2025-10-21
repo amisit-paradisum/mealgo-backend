@@ -20,7 +20,7 @@ class ReviewService (
         }
 
         val review = Review(
-            id = request.id,
+            userId = request.id,
             star = request.star,
             school = request.school,
             date = OffsetDateTime.now(),
@@ -42,13 +42,6 @@ class ReviewService (
     @Transactional(readOnly = true)
     open fun getReviewsBySchool(school: String): List<ReviewResponse> {
         return reviewRepository.findBySchool(school).map { it.toResponse() }
-    }
-
-    @Transactional(readOnly = true)
-    open fun getReviewsByStar(star: Int): List<ReviewResponse> {
-        require(star in 1..5) { "평점은 1에서 5 사이여야 합니다" }
-        return reviewRepository.findByStar(star)
-            .map{ it.toResponse() }
     }
 
     //CRUD 쫚쫚맨
@@ -74,7 +67,7 @@ class ReviewService (
 
 
     private fun Review.toResponse() = ReviewResponse(
-        id = id,
+        userId = userId,
         star = star,
         school = school,
         date = date,

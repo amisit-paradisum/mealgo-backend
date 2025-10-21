@@ -6,4 +6,6 @@ import org.springframework.stereotype.Repository
 
 @Repository
 interface ReviewRepository : JpaRepository<Review, String> {
+    fun findBySchool(school: String): MutableList<Review>
+    fun findByStar(star: Int): MutableList<Review>
 }
