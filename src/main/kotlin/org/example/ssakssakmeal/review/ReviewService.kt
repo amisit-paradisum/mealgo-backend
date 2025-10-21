@@ -1,6 +1,7 @@
 package org.example.ssakssakmeal.review
 
 import org.example.ssakssakmeal.Entities.Review
+import org.example.ssakssakmeal.repository.ReviewRepository
 import org.example.ssakssakmeal.review.dto.ReviewCreateRequest
 import org.example.ssakssakmeal.review.dto.ReviewResponse
 import org.springframework.stereotype.Service
