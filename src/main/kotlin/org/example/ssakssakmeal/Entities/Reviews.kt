@@ -12,8 +12,12 @@ import java.time.OffsetDateTime
 @Table(name = "reviews")
 data class Review(
     @Id
-    @Column(length = 100, nullable = false)
-    val id: String,
+    @GeneratedValue
+    @Column(nullable = false)
+    val id: Int,
+
+    @Column("user_id", length = 100, nullable = false)
+    val userId: String,
 
     @Column(nullable = true)
     val star: Int? = null,
