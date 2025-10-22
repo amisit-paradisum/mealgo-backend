@@ -15,7 +15,7 @@ data class Review(
     @Column(nullable = false)
     val id: Int = 0,
 
-    @Column("user_id", length = 100, nullable = false)
+    @Column(name = "user_id", length = 100, nullable = false)
     val userId: String,
 
     @Column(nullable = true)

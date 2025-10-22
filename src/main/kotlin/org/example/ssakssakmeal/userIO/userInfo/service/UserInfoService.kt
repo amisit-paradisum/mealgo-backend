@@ -1,4 +1,4 @@
-package org.example.ssakssakmeal.userIO.userInfo.Service
+package org.example.ssakssakmeal.userIO.userInfo.service
 
 import org.example.ssakssakmeal.userIO.repository.UserInfoRepository
 import org.example.ssakssakmeal.userIO.userInfo.dto.GetSchoolInfoResponseDto
