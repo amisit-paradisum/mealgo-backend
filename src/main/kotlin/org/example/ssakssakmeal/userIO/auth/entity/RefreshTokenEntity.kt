@@ -1,4 +1,4 @@
-package org.example.ssakssakmeal.auth.entity
+package org.example.ssakssakmeal.userIO.auth.entity
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity

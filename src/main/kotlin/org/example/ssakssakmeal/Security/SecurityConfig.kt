@@ -1,8 +1,8 @@
 package org.example.ssakssakmeal.Security
 
-import org.example.ssakssakmeal.auth.oauth2.CustomOAuth2UserService
-import org.example.ssakssakmeal.auth.oauth2.JwtAuthFilter
-import org.example.ssakssakmeal.auth.oauth2.JwtUtil
+import org.example.ssakssakmeal.userIO.auth.oauth2.CustomOAuth2UserService
+import org.example.ssakssakmeal.userIO.auth.oauth2.JwtAuthFilter
+import org.example.ssakssakmeal.userIO.auth.oauth2.JwtUtil
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
@@ -29,7 +29,7 @@ class SecurityConfig(
                 it.requestMatchers("/match-wait").permitAll()
                 it.requestMatchers("/dedicated/**").permitAll()
                 it.requestMatchers("/index.html").permitAll()
-                it.requestMatchers("/login").permitAll()
+                it.requestMatchers("/login/**").permitAll()
                     .anyRequest().authenticated()
             }
             .addFilterBefore(JwtAuthFilter(jwtProvider), UsernamePasswordAuthenticationFilter::class.java)

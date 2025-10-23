@@ -1,6 +1,6 @@
-package org.example.ssakssakmeal.auth.repository
+package org.example.ssakssakmeal.userIO.auth.repository
 
-import org.example.ssakssakmeal.auth.entity.RefreshTokenEntity
+import org.example.ssakssakmeal.userIO.auth.entity.RefreshTokenEntity
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.stereotype.Repository
 

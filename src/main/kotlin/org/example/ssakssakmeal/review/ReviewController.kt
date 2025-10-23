@@ -39,12 +39,6 @@ class ReviewControllerRestController(
         return ResponseEntity.ok(response)
     }
 
-    @GetMapping("/star/{star}")
-    fun getReviewByStar(@PathVariable star: Int): ResponseEntity<List<ReviewResponse>?> {
-        val response = reviewService.getReviewsByStar(star)
-        return ResponseEntity.ok(response)
-    }
-
     @PutMapping("/{id}")
     fun updateReview(
         @PathVariable id: String,

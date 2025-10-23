@@ -1,4 +1,4 @@
-package org.example.ssakssakmeal.Entities
+package org.example.ssakssakmeal.userIO.entities
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -22,4 +22,6 @@ class UserInfoEntity(
     var grade: Int? = null
     @Column(name = "class-vlaue")
     var class_value: Int? = null
+    @Column(name = "school_name")
+    var schoolName:String? = null//todo: 노션에 추가 기재
 }
