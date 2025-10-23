@@ -20,10 +20,11 @@ class ShukisService(
     }
 
     fun deleteKeyword(userId: String, keywordId: Long) {
-        val list = shukisRepository.findByUserId(userId)
-        val target = list.firstOrNull { it.id == keywordId }
-            ?: throw IllegalArgumentException("해당 키워드 없음")
-        shukisRepository.delete(target)
+        val target = shukisRepository.findById(keywordId)
+        if(target.isEmpty){
+            throw IllegalArgumentException("해당 키워드 없음")
+        }
+        shukisRepository.delete(target.get())
     }
 
     fun getKeywords(userId: String): List<String> {
