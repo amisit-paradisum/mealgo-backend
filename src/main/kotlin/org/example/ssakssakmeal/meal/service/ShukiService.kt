@@ -1,9 +1,8 @@
 package org.example.ssakssakmeal.meal.service
 
-import org.example.ssakssakmeal.meal.dto.MealRequestDto
+import org.example.ssakssakmeal.meal.dto.ShukiDto
 import org.example.ssakssakmeal.meal.entity.Shuki
 import org.example.ssakssakmeal.meal.repository.ShukisRepository
-import org.springframework.data.domain.Sort
 import org.springframework.stereotype.Service
 
 @Service
@@ -27,7 +26,7 @@ class ShukisService(
         shukisRepository.delete(target.get())
     }
 
-    fun getKeywords(userId: String): List<String> {
-        return shukisRepository.findByUserId(userId).map { it.keyword }
+    fun getShukis(userId: String): List<ShukiDto> {
+        return shukisRepository.findByUserId(userId).map { ShukiDto(it.id, it.keyword) }
     }
 }

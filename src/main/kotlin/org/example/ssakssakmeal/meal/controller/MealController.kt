@@ -9,11 +9,12 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
-@RestController(value = "/meals")
+@RestController
+@RequestMapping("/meals")
 class MealController(
     val mealService: MealService,
     val shukiService: ShukisService,
@@ -28,7 +29,7 @@ class MealController(
         try {
             val id: String? = SecurityContextHolder.getContext().authentication?.name
             if(id !=null){
-                val shukis = shukiService.getKeywords(id)
+                val shukis = shukiService.getShukis(id)
                 return ResponseEntity.ok(GetShukisResponseDto(shukis))
             }
             return ResponseEntity.notFound().build()
@@ -60,6 +61,7 @@ class MealController(
     fun createShuki(@RequestParam keyword:String): ResponseEntity<String> {
         try{
             val id: String? = SecurityContextHolder.getContext().authentication?.name
+            println(id)
             if(id !=null){
                 shukiService.addKeyword(id,keyword)
                 return ResponseEntity.ok("added")
