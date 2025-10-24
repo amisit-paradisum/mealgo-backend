@@ -10,7 +10,7 @@ import jakarta.persistence.Table
 class UserInfoEntity(
     @Id
     @Column(length = 100, unique = true, nullable = false)
-    val id: String,
+    val id: String = "",
 ){
     @Column(length = 100)
     var email: String? = null
