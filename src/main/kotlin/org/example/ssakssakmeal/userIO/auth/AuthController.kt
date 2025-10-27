@@ -33,4 +33,10 @@ class AuthController(val authService: AuthService) {
         if(res == null) return ResponseEntity(HttpStatus.BAD_REQUEST)
         return ResponseEntity.ok(res)
     }
+    @GetMapping("/refresh")
+    fun refreshToken(@RequestHeader refreshToken: String ): ResponseEntity<String> {
+        val res = authService.refreshToken(refreshToken)
+        if(res == null) return ResponseEntity(HttpStatus.BAD_REQUEST)
+        return ResponseEntity.ok(res)
+    }
 }

@@ -44,8 +44,19 @@ class AuthService(
         if(userId.isNullOrBlank()) return null
         val newToken = jwtUtil.createToken(userId)
         val newRefresh = jwtUtil.createRefreshToken(userId)
+        refreshTokenRepository.delete(search)
         refreshTokenRepository.save(RefreshTokenEntity(newRefresh,jwtUtil.createRefreshExpireDate()))
         return SignResponseDto(newToken, newRefresh)
+    }
+    fun refreshToken(token: String): String? {
+        val search = refreshTokenRepository.findById(token)
+            .orElse(null)
+        if(search == null) return null
+        if(!jwtUtil.validateToken(search.refreshToken)) return null
+        val userId = jwtUtil.getUserIdFromToken(search.refreshToken)
+        if(userId.isNullOrBlank()) return null
+        val newToken = jwtUtil.createToken(userId)
+        return newToken
     }
     @Transactional
     fun updateUserGrade(id: String, newGrade: Int) {
