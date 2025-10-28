@@ -1,4 +1,12 @@
 package org.example.ssakssakmeal.meal.dto
 
-class MealResponseDto {
+data class MealResponseDto (
+    val schoolName : String,
+    val date: String,
+    val meals: List<Meal>
+) {
+    data class Meal (
+        val menu : List<String>,
+        val categories : String,
+    )
 }
