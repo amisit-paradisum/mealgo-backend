@@ -1,4 +1,4 @@
-package org.example.ssakssakmeal.userIO.enen
+package org.example.ssakssakmeal.userIO
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity

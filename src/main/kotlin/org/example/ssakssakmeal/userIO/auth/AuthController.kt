@@ -14,19 +14,13 @@ import org.springframework.web.bind.annotation.RestController
 @RequestMapping("/auth")
 class AuthController(val authService: AuthService) {
 
-    @PostMapping("/signup")
+    @PostMapping("/signin")
     fun signup(@RequestBody oauth: String): ResponseEntity<SignResponseDto> {
-        val res = authService.signUp(oauth)
-        if(res == null) return ResponseEntity(HttpStatus.BAD_REQUEST)//todo: http status 정하기
+        val res = authService.signIn(oauth)
+        if(res == null) return ResponseEntity(HttpStatus.BAD_REQUEST)
         return ResponseEntity.ok(res);
     }
 
-    @GetMapping("/login")
-    fun login(@RequestHeader info: String): ResponseEntity<SignResponseDto> {
-        val res = authService.signIn(info);
-        if(res == null) return ResponseEntity(HttpStatus.BAD_REQUEST)
-        return ResponseEntity.ok(res)
-    }
     @GetMapping("/signInWithRefresh")
     fun signInWithRefresh(@RequestHeader token: String): ResponseEntity<SignResponseDto> {
         val res = authService.signInWithRefresh(token);
