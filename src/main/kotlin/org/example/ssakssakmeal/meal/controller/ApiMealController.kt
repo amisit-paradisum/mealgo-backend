@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*
 
 @RestController
 @RequestMapping("/api/meal")
-class MealController(
+class ApiMealController(
     private val mealService: MealService
 ) {
 
