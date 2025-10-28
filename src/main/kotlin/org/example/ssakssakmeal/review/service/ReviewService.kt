@@ -1,4 +1,4 @@
-package org.example.ssakssakmeal.review
+package org.example.ssakssakmeal.review.service
 
 import org.example.ssakssakmeal.Entities.Review
 import org.example.ssakssakmeal.repository.ReviewRepository
