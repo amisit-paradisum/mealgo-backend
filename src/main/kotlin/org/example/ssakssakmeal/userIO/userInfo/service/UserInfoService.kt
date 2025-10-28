@@ -1,6 +1,6 @@
 package org.example.ssakssakmeal.userIO.userInfo.service
 
-import org.example.ssakssakmeal.userIO.entities.UserInfoEntity
+import org.example.ssakssakmeal.userIO.UserInfoEntity
 import org.example.ssakssakmeal.userIO.repository.UserInfoRepository
 import org.example.ssakssakmeal.userIO.userInfo.dto.GetSchoolInfoResponseDto
 import org.springframework.http.ResponseEntity

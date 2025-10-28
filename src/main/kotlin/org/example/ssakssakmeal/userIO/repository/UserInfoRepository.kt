@@ -1,7 +1,7 @@
 package org.example.ssakssakmeal.userIO.repository
 
 
-import org.example.ssakssakmeal.userIO.entities.UserInfoEntity
+import org.example.ssakssakmeal.userIO.UserInfoEntity
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.stereotype.Repository
 

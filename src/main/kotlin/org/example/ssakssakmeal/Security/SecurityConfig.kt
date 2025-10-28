@@ -28,7 +28,8 @@ class SecurityConfig(
                 it.requestMatchers("/auth/**").permitAll()
                 //it.requestMatchers("/index.html").permitAll()
                 //it.requestMatchers("/login/**").permitAll()
-                    .anyRequest().authenticated()
+                .requestMatchers("/swagger", "/swagger-ui.html", "/swagger-ui/**", "/api-docs", "/api-docs/**", "/v3/api-docs/**").permitAll()
+                .anyRequest().authenticated()
             }
             .addFilterBefore(JwtAuthFilter(jwtProvider), UsernamePasswordAuthenticationFilter::class.java)
             .build()

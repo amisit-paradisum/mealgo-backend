@@ -1,4 +1,4 @@
-package org.example.ssakssakmeal.userIO.entities
+package org.example.ssakssakmeal.userIO
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -7,7 +7,7 @@ import jakarta.persistence.Table
 
 @Entity
 @Table(name = "user_info")
-class UserInfoEntity(
+open class UserInfoEntity(
     @Id
     @Column(length = 100, unique = true, nullable = false)
     val id: String = "",

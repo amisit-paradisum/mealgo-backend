@@ -1,38 +1,71 @@
 package org.example.ssakssakmeal.userIO.auth
 
+import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
+import com.fasterxml.jackson.module.kotlin.readValue
 import org.example.ssakssakmeal.userIO.auth.dto.SignResponseDto
 import org.example.ssakssakmeal.userIO.auth.entity.RefreshTokenEntity
 import org.example.ssakssakmeal.userIO.auth.oauth2.JwtUtil
 import org.example.ssakssakmeal.userIO.auth.repository.RefreshTokenRepository
-import org.example.ssakssakmeal.userIO.entities.UserInfoEntity
 import org.example.ssakssakmeal.userIO.repository.UserInfoRepository
+import org.springframework.beans.factory.annotation.Value
+import org.springframework.core.ParameterizedTypeReference
+import org.springframework.http.MediaType
+import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
+import org.springframework.web.reactive.function.client.WebClient
+import java.util.Base64
 
 @Service
 class AuthService(
+    @Value("\${OAUTH_CLIENT_ID:blub}") val googleOauthClientId: String,
+    @Value("\${OAUTH_CLIENT_SECRET:blubblub}") val googleOAuthClientSecret: String,
     var userInfoRepository: UserInfoRepository,
     var refreshTokenRepository: RefreshTokenRepository,
     var jwtUtil: JwtUtil,
+    val userService: UserService,
+    private val webClient: WebClient
 ) {
-    @Transactional
-    fun checkSignUpAvailable(id: String){
-        userInfoRepository.findById(id)
-    }
-    @Transactional
-    fun signUp(id: String) : SignResponseDto? {
-        if(!userInfoRepository.findById(id).isEmpty) return null
-        userInfoRepository.save(UserInfoEntity(id))
 
-        return signIn(id)
+
+    fun getUserPayloadFromGoogleOauth(code: String): Map<String, Any> {
+        val body = mapOf(
+            "code" to code,
+            "client_id" to googleOauthClientId,
+            "client_secret" to googleOAuthClientSecret,
+            "redirect_uri" to "http://localhost:8080/login/oauth2/code/google",
+            "grant_type" to "authorization_code"
+        )
+
+        val res = webClient.post()
+            .uri("https://oauth2.googleapis.com/token")
+            .contentType(MediaType.APPLICATION_JSON)
+            .bodyValue(body)
+            .retrieve()
+            .bodyToMono(object : ParameterizedTypeReference<Map<String, Any>>() {})
+            .block() ?: throw IllegalStateException("no response")
+
+        val idToken = res["id_token"] as? String ?: throw IllegalStateException("id_token missing")
+        return decodeIdToken(idToken)
     }
-    @Transactional
-    fun signIn(id: String): SignResponseDto? {
-        val search = userInfoRepository.findById(id)
-        if(search.isEmpty) return null
-        val token = jwtUtil.createToken(id)
-        val refresh = jwtUtil.createRefreshToken(id)
-        return SignResponseDto(token, refresh)
+
+    fun signIn(code: String): SignResponseDto? {
+        try {
+            val payload = getUserPayloadFromGoogleOauth(code)
+            val user = userService.findOrCreateUserFromGoogleOauth(payload)
+            val token = jwtUtil.createToken(user.id)
+            val refresh = jwtUtil.createRefreshToken(user.id)
+            return SignResponseDto(token, refresh)
+        }
+        catch (e: Exception) {
+            return null
+        }
+    }
+    fun decodeIdToken(idToken: String): Map<String, Any> {
+        val parts = idToken.split(".")
+        if (parts.size != 3) throw IllegalArgumentException("invalid id_token")
+        val payloadJson = String(Base64.getUrlDecoder().decode(parts[1]))
+        return jacksonObjectMapper().readValue(payloadJson)
     }
     @Transactional
     fun signInWithRefresh(refreshToken: String): SignResponseDto? {
@@ -44,8 +77,19 @@ class AuthService(
         if(userId.isNullOrBlank()) return null
         val newToken = jwtUtil.createToken(userId)
         val newRefresh = jwtUtil.createRefreshToken(userId)
+        refreshTokenRepository.delete(search)
         refreshTokenRepository.save(RefreshTokenEntity(newRefresh,jwtUtil.createRefreshExpireDate()))
         return SignResponseDto(newToken, newRefresh)
+    }
+    fun refreshToken(token: String): String? {
+        val search = refreshTokenRepository.findById(token)
+            .orElse(null)
+        if(search == null) return null
+        if(!jwtUtil.validateToken(search.refreshToken)) return null
+        val userId = jwtUtil.getUserIdFromToken(search.refreshToken)
+        if(userId.isNullOrBlank()) return null
+        val newToken = jwtUtil.createToken(userId)
+        return newToken
     }
     @Transactional
     fun updateUserGrade(id: String, newGrade: Int) {
