@@ -1,4 +1,6 @@
 package org.example.ssakssakmeal.meal.dto
 
-class MealRequestDto {
-}
+data class MealRequestDto(
+    val schoolCode: String,
+    val date: String
+)
