@@ -1,7 +1,8 @@
-package org.example.ssakssakmeal.review
+package org.example.ssakssakmeal.review.controller
 
 import org.example.ssakssakmeal.review.dto.ReviewCreateRequest
 import org.example.ssakssakmeal.review.dto.ReviewResponse
+import org.example.ssakssakmeal.review.service.ReviewService
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.DeleteMapping
