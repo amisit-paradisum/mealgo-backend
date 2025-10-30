@@ -1,6 +1,5 @@
 package org.example.ssakssakmeal.Security
 
-import org.example.ssakssakmeal.userIO.auth.oauth2.CustomOAuth2UserService
 import org.example.ssakssakmeal.userIO.auth.oauth2.JwtAuthFilter
 import org.example.ssakssakmeal.userIO.auth.oauth2.JwtUtil
 import org.springframework.context.annotation.Bean
@@ -14,7 +13,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 @Configuration
 class SecurityConfig(
-    private val customOAuth2UserService: CustomOAuth2UserService,
     private val jwtProvider: JwtUtil
 ) {
     @Bean
