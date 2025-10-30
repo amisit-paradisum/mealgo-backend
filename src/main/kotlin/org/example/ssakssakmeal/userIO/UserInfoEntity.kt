@@ -23,5 +23,8 @@ open class UserInfoEntity(
     @Column(name = "class-vlaue")
     var class_value: Int? = null
     @Column(name = "school_name")
-    var schoolName:String? = null//todo: 노션에 추가 기재
+    var schoolName:String? = null
+    ///초등학교 : S 중학교 : C 고등학교: K
+    @Column(name = "school_type", length = 2)
+    var schoolType: String? = null
 }
