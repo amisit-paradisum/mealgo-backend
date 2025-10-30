@@ -28,7 +28,7 @@ class UserInfoController(
     @Description("info는 school 조회 api에서 조회된 학교 정보 객체로 해주세요 딴거넣으면 400")
     @PostMapping("/updateschoolinfo")
     fun updateUserSchoolInfo(@RequestBody info: String): ResponseEntity<String> {
-        return userInfoService.updateSchoolInfo(SecurityContextHoldoder.getContext().authentication.name, info)
+        return userInfoService.updateSchoolInfo(SecurityContextHolder.getContext().authentication.name, info)
     }
     @PostMapping ("/updategradeinfo")
     fun updateUserGrade(@RequestParam grade: Int): ResponseEntity<String> {

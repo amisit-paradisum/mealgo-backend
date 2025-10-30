@@ -20,6 +20,6 @@ class SchoolCodeController(
     }
     @GetMapping("/schoolinfomultiplefromname")
     fun getSchoolInfosFromName(name: String,count:Int, regionCode: String?): ResponseEntity<List<SchoolInstance>> {
-
+        return ResponseEntity.ok().body(schoolCodeService.getSchoolInfosFromSchoolName(name,count,regionCode))
     }
 }

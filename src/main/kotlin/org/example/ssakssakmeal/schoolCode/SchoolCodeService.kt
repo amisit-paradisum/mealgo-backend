@@ -10,7 +10,7 @@ import org.springframework.web.client.RestClient
 @Service
 class SchoolCodeService(
     val restClient: RestClient,
-    @Value("\${NICE_API_KEY}") val niceAPIKey: String
+    @Value("\${NICE_API_KEY:blubblub}") val niceAPIKey: String
 ) {
     companion object {
         val logger = LoggerFactory.getLogger(SchoolCodeService::class.java)
@@ -45,7 +45,7 @@ class SchoolCodeService(
             return null
         }
     }
-    fun getSchoolInfosFromSchoolName(name:String, count:Int,regionCode: String):List<SchoolInstance>?{
+    fun getSchoolInfosFromSchoolName(name:String, count:Int,regionCode: String?):List<SchoolInstance>?{
         try{
             val response = restClient.get()
                 .uri { uriBuilder ->
@@ -54,8 +54,9 @@ class SchoolCodeService(
                         .queryParam("Type", "json")
                         .queryParam("pIndex", 1)
                         .queryParam("pSize", 10)
-                        .queryParam("ATPT_OFCDC_SC_CODE", regionCode)
+                        .queryParam("ATPT_OFCDC_SC_CODE", regionCode?:"")
                         .queryParam("KEY", niceAPIKey)
+                        .queryParam("SCHUL_NM", name)
                         .build()
                 }
                 .accept(MediaType.APPLICATION_JSON)
