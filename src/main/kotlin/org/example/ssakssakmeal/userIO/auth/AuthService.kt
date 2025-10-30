@@ -10,9 +10,9 @@ import org.example.ssakssakmeal.userIO.repository.UserInfoRepository
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.core.ParameterizedTypeReference
 import org.springframework.http.MediaType
-import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
+import org.springframework.web.client.RestClient
 import org.springframework.web.reactive.function.client.WebClient
 import java.util.Base64
 
@@ -24,7 +24,7 @@ class AuthService(
     var refreshTokenRepository: RefreshTokenRepository,
     var jwtUtil: JwtUtil,
     val userService: UserService,
-    private val webClient: WebClient
+    private val restClient: RestClient
 ) {
 
 
@@ -37,13 +37,12 @@ class AuthService(
             "grant_type" to "authorization_code"
         )
 
-        val res = webClient.post()
+        val res = restClient.post()
             .uri("https://oauth2.googleapis.com/token")
             .contentType(MediaType.APPLICATION_JSON)
-            .bodyValue(body)
+            .body(body)
             .retrieve()
-            .bodyToMono(object : ParameterizedTypeReference<Map<String, Any>>() {})
-            .block() ?: throw IllegalStateException("no response")
+            .body(Map::class.java) ?: throw IllegalStateException("no response")
 
         val idToken = res["id_token"] as? String ?: throw IllegalStateException("id_token missing")
         return decodeIdToken(idToken)
