@@ -26,4 +26,15 @@ class UserService(
     fun checkSignUpAvailable(id: String){
         userInfoRepository.findById(id)
     }
+    @Transactional
+    fun createUserFromRawStringId(id:String,email:String): UserInfoEntity{
+        val user = userInfoRepository.findById(id).orElseGet {
+            UserInfoEntity(id = id).apply { this.email = email }
+        }
+
+        if (user.email == null && email != null)
+            user.email = email
+
+        return userInfoRepository.save(user)
+    }
 }
