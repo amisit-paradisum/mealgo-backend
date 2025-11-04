@@ -2,18 +2,17 @@ package org.example.ssakssakmeal.userIO.auth
 
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.fasterxml.jackson.module.kotlin.readValue
+import org.example.ssakssakmeal.userIO.UserInfoEntity
 import org.example.ssakssakmeal.userIO.auth.dto.SignResponseDto
 import org.example.ssakssakmeal.userIO.auth.entity.RefreshTokenEntity
 import org.example.ssakssakmeal.userIO.auth.oauth2.JwtUtil
 import org.example.ssakssakmeal.userIO.auth.repository.RefreshTokenRepository
 import org.example.ssakssakmeal.userIO.repository.UserInfoRepository
 import org.springframework.beans.factory.annotation.Value
-import org.springframework.core.ParameterizedTypeReference
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.client.RestClient
-import org.springframework.web.reactive.function.client.WebClient
 import java.util.Base64
 
 @Service
@@ -46,6 +45,10 @@ class AuthService(
 
         val idToken = res["id_token"] as? String ?: throw IllegalStateException("id_token missing")
         return decodeIdToken(idToken)
+    }
+    fun createUserFromIdEmailRaw(id:String,email:String): UserInfoEntity {
+        val u = userService.createUserFromRawStringId(id,email)
+        return u
     }
 
     fun signIn(code: String): SignResponseDto? {

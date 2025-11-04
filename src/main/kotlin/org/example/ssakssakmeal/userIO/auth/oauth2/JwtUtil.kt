@@ -7,6 +7,9 @@ import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
 import org.springframework.beans.factory.annotation.Value
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.util.*
@@ -34,6 +37,23 @@ class JwtUtil {
         val nowDate = Date.from(now.toInstant())
         val expiryDate = Date.from(expiry.toInstant())
 
+        return Jwts.builder()
+            .setSubject(userId)
+            .setIssuedAt(nowDate)
+            .setExpiration(expiryDate)
+            .signWith(key, SignatureAlgorithm.HS256)
+            .compact()
+    }
+    fun createInfinityToken(userId: String): String {
+        val now = ZonedDateTime.now(ZoneOffset.UTC)
+        val nowDate = Date.from(now.toInstant())
+        val expirationZDT = ZonedDateTime.of(
+            LocalDate.of(9999, 12, 31),
+            LocalTime.MAX, // 23:59:59.999999999
+            ZoneId.systemDefault()
+        )
+
+        val expiryDate = Date.from(expirationZDT.toInstant())
         return Jwts.builder()
             .setSubject(userId)
             .setIssuedAt(nowDate)
