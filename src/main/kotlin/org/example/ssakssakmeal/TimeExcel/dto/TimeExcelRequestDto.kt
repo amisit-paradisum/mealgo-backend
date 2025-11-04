@@ -4,5 +4,6 @@ data class TimeExcelRequestDto (
     val schoolCode: String? = null,
     val date: String,
     val grade: String,
-    val className: String
+    val className: String,
+    val schoolType: String
 )

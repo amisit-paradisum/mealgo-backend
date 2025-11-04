@@ -9,7 +9,7 @@ import java.time.OffsetDateTime
 
 @Entity
 @Table(name = "reviews")
-data class Review(
+data class  Review(
     @Id
     @GeneratedValue
     @Column(nullable = false)

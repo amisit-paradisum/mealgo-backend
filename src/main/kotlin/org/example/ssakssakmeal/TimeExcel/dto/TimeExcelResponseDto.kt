@@ -5,6 +5,7 @@ data class TimeExcelResponseDto (
     val date: String,
     val grade: String,
     val className: String,
+    val schoolType: String,
     val timeExcel: List<TimeExcel>
 ) {
     data class TimeExcel (
