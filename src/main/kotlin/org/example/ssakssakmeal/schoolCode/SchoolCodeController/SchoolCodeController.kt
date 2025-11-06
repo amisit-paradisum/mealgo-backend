@@ -9,12 +9,13 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-@RequestMapping("/school/schoolCode")
+@RequestMapping("/school/schoolcode")
 class SchoolCodeController(
     val schoolCodeService: SchoolCodeService
 ) {
     @GetMapping("/schoolinfofromname")
     fun getSchoolInfoFromName(name: String, regionCode: String?): ResponseEntity<SchoolInstance> {
+        println("logggerrererer1")
         val r = schoolCodeService.getSchoolInfoFromSchoolName(name, regionCode)
         if(r == null) return ResponseEntity.notFound().build()
         return ResponseEntity.ok(r)

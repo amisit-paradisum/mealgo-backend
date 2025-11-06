@@ -29,6 +29,9 @@ class JwtUtil {
     fun init() {
         key = Keys.hmacShaKeyFor(secret.toByteArray())
     }
+    companion object{
+        val logger: Logger = LoggerFactory.getLogger(JwtUtil::class.java)
+    }
 
     fun createToken(userId: String): String {
         val now = ZonedDateTime.now(ZoneOffset.UTC)
@@ -45,6 +48,7 @@ class JwtUtil {
             .compact()
     }
     fun createInfinityToken(userId: String): String {
+        Companion.logger.debug("!!!!!!!!!!!!!!!!!! create InfinityToken: userId={} !!!!!!!!!!!!!!!!!!!!!!!!", userId)
         val now = ZonedDateTime.now(ZoneOffset.UTC)
         val nowDate = Date.from(now.toInstant())
         val expirationZDT = ZonedDateTime.of(
@@ -82,16 +86,17 @@ class JwtUtil {
 
     fun validateToken(token: String): Boolean {
         return try {
+            logger?.info("token validate tryed")
             val claims = getClaims(token)
             if (claims.expiration.before(Date())) {
-                println("Token validation failed: Token expired.")
+                logger?.info("Token validation failed: Token expired.")
                 false
             } else {
-                println("Token validation successful: Token is valid.")
+                logger?.info("Token validation successful: Token is valid.")
                 true
             }
         } catch (e: Exception) {
-            println("Token validation failed: ${e.message}")
+            logger?.info("Token validation failed: ${e.message}")
             false
         }
     }

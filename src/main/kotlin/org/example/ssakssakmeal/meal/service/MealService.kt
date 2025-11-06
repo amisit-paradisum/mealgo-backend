@@ -3,6 +3,9 @@ package org.example.ssakssakmeal.meal.service
 import org.example.ssakssakmeal.meal.dto.MealRequestDto
 import org.example.ssakssakmeal.meal.dto.MealResponseDto
 import org.example.ssakssakmeal.meal.dto.NeisApiResponse
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import org.springframework.web.client.RestClient
 import org.springframework.web.util.UriComponentsBuilder
@@ -10,19 +13,25 @@ import org.springframework.web.util.UriComponentsBuilder
 @Service
 class MealService(
     private val restClient: RestClient,
+    @Value("\${NICE_API_KEY:blubblub}") val niceAPIKey: String,
 ) {
+    companion object{
+        val logger: Logger = LoggerFactory.getLogger(MealService::class.java)
+    }
     fun getMeal(request: MealRequestDto): MealResponseDto {
+        logger.info("get meal function")
         val url = UriComponentsBuilder.fromUriString("https://open.neis.go.kr/hub/mealServiceDietInfo")
             .queryParam("SD_SCHUL_CODE", request.schoolCode)
             .queryParam("MLSV_YMD", request.date)
             .queryParam("TYPE", "json")
-            .queryParam("KEY", "f401e3b21fb6453ba3c0b0e4fec85650")
+            .queryParam("KEY", niceAPIKey)
             .queryParam("ATPT_OFCDC_SC_CODE", request.atptScCode)
             .toUriString()
 
         val response = restClient.get().uri(url)
             .retrieve()
             .body(NeisApiResponse::class.java) // 변경: NeisApiResponse 사용
+        logger.info(response.toString())
 
         val rows = response?.mealServiceDietInfo?.getOrNull(1)?.row
         val firstMeal = rows?.firstOrNull()
@@ -42,10 +51,11 @@ class MealService(
                     categories = mealRow.MMEAL_SC_NM.toString()
                 )
             }
+
         } else {
             emptyList()
         }
-
+        logger.info(meals.toString())
         return MealResponseDto(
             schoolName = schoolName,
             date = date,

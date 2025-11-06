@@ -14,11 +14,13 @@ class ApiMealController(
     @GetMapping
     fun getMeal(
         @RequestParam schoolCode: String,
-        @RequestParam date: String
+        @RequestParam date: String,
+        @RequestParam atptScCode:String?
     ): MealResponseDto {
         val request = MealRequestDto(
             schoolCode = schoolCode,
-            date = date
+            date = date,
+            atptScCode = atptScCode?:""
         )
         return mealService.getMeal(request)
     }

@@ -29,6 +29,7 @@ class JwtAuthFilter(private val jwtProvider: JwtUtil) : OncePerRequestFilter() {
     }
 
     private fun getAuthentication(token: String): Authentication {
+        println("logggerrererer3")
         val userId = jwtProvider.getUserIdFromToken(token)
         return UsernamePasswordAuthenticationToken(userId, null, emptyList())
     }

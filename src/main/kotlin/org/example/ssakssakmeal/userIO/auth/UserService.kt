@@ -15,7 +15,7 @@ class UserService(
         val email = payload["email"] as? String
 
         val user = userInfoRepository.findById(sub).orElseGet {
-            UserInfoEntity(id = sub).apply { this.email = email }
+            UserInfoEntity().apply { this.email = email;this.id = sub }
         }
 
         if (user.email == null && email != null)
@@ -29,7 +29,7 @@ class UserService(
     @Transactional
     fun createUserFromRawStringId(id:String,email:String): UserInfoEntity{
         val user = userInfoRepository.findById(id).orElseGet {
-            UserInfoEntity(id = id).apply { this.email = email }
+            UserInfoEntity().apply { this.email = email;this.id = id }
         }
 
         if (user.email == null && email != null)
