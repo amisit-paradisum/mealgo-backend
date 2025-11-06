@@ -172,3 +172,5 @@ gradle-app.setting
 Dockerfile
 **/docker-compose.yml
 docker-compose.yml
+docker-compose-withBuild.yml
+**/docker-compose-withBuild.yml
