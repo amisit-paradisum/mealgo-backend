@@ -15,7 +15,7 @@ class ApiMealController(
     fun getMeal(
         @RequestParam schoolCode: String,
         @RequestParam date: String,
-        @RequestParam atptScCode:String?
+        @RequestParam atptScCode:String
     ): MealResponseDto {
         val request = MealRequestDto(
             schoolCode = schoolCode,

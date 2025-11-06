@@ -24,9 +24,7 @@ class MealService(
             .queryParam("MLSV_YMD", request.date)
             .queryParam("TYPE", "json")
             .queryParam("KEY", niceAPIKey)
-        if(request.atptScCode.isNotEmpty()){
-            urlBuilder.queryParam("ATPT_SC_CODE", request.atptScCode)
-        }
+            .queryParam("ATPT_OFCDC_SC_CODE", request.atptScCode)
 
         val url = urlBuilder.toUriString()
 
