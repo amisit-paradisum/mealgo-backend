@@ -19,14 +19,16 @@ class MealService(
         val logger: Logger = LoggerFactory.getLogger(MealService::class.java)
     }
     fun getMeal(request: MealRequestDto): MealResponseDto {
-        logger.info("get meal function")
-        val url = UriComponentsBuilder.fromUriString("https://open.neis.go.kr/hub/mealServiceDietInfo")
+        val urlBuilder = UriComponentsBuilder.fromUriString("https://open.neis.go.kr/hub/mealServiceDietInfo")
             .queryParam("SD_SCHUL_CODE", request.schoolCode)
             .queryParam("MLSV_YMD", request.date)
             .queryParam("TYPE", "json")
             .queryParam("KEY", niceAPIKey)
-            .queryParam("ATPT_OFCDC_SC_CODE", request.atptScCode)
-            .toUriString()
+        if(request.atptScCode.isNotEmpty()){
+            urlBuilder.queryParam("ATPT_SC_CODE", request.atptScCode)
+        }
+
+        val url = urlBuilder.toUriString()
 
         val response = restClient.get().uri(url)
             .retrieve()
