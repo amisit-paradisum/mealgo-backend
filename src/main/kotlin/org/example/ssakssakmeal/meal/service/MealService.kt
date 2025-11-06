@@ -46,6 +46,7 @@ class MealService(
         val meals = if (rows != null) {
             rows.map { mealRow ->
                 MealResponseDto.Meal(
+                    mealCode = (mealRow.MMEAL_SC_CODE?.toInt() ?: 1),
                     menu = (mealRow.DDISH_NM ?: "").replace("<br/>", "\n")
                         .split("\n")
                         .map { dish -> dish.trim() }

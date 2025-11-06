@@ -7,6 +7,7 @@ data class MealResponseDto (
     val atptScCode : String
 ) {
     data class Meal (
+        val mealCode: Int,
         val menu : List<String>,
         val categories : String,
     )

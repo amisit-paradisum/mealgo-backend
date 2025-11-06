@@ -26,25 +26,33 @@ class SchoolCodeService(
             val response = restClient.get()
                 .uri { uriBuilder ->
                     uriBuilder
-                        .path("https://open.neis.go.kr/hub/schoolInfo")
-                        .queryParam("Type", "json")
+                        .scheme("https")
+                        .host("open.neis.go.kr")
+                        .path("/hub/schoolInfo")
+                        .queryParam("TYPE", "json")
                         .queryParam("pIndex", 1)
                         .queryParam("pSize", 1)
-                        .queryParam("ATPT_OFCDC_SC_CODE", regionCode?:"")
+                    if(regionCode?.isNotEmpty() == true){
+                        uriBuilder.queryParam("ATPT_OFCDC_SC_CODE", regionCode?:"")
+                    }
+                    uriBuilder
                         .queryParam("KEY", niceAPIKey)
                         .queryParam("SCHUL_NM", name)
                         .build()
                 }
-                .accept(MediaType.APPLICATION_JSON)
+                .accept(MediaType.ALL)
                 .retrieve()
                 .body(String::class.java)
-            val json = ignoreJsonParser.decodeFromString<SchoolInfoResponse>(response!!)
-            if(json.head.RESULT.CODE != "INFO-000")
+            print(response)
+            val parser = Json{ignoreUnknownKeys=true}
+            val json = parser.decodeFromString<SchoolInfoResponse>(response!!)
+            print(json.toString())
+            if(json.schoolInfo[0].head?.get(1)?.RESULT?.CODE != "INFO-000")
             {
-                logger.error(json.head.RESULT.MESSAGE)
-                return null
+                logger.error(json.schoolInfo[0].head?.get(1)?.RESULT?.MESSAGE?:"result is null it is custom error fuckyou")
+                //return null
             }
-            return json.row[0]
+            return json.schoolInfo[1].row!!.get(0)
         }
         catch (e: Exception){
             e.printStackTrace()
@@ -56,68 +64,83 @@ class SchoolCodeService(
             val response = restClient.get()
                 .uri { uriBuilder ->
                     uriBuilder
-                        .path("https://open.neis.go.kr/hub/schoolInfo")
-                        .queryParam("Type", "json")
+                        .scheme("https")
+                        .host("open.neis.go.kr")
+                        .path("/hub/schoolInfo")
+                        .queryParam("TYPE", "json")
                         .queryParam("pIndex", 1)
-                        .queryParam("pSize", count)
-                        .queryParam("ATPT_OFCDC_SC_CODE", regionCode?:"")
+                        .queryParam("pSize", 1)
+                    if(regionCode?.isNotEmpty() == true){
+                        uriBuilder.queryParam("ATPT_OFCDC_SC_CODE", regionCode?:"")
+                    }
+                    uriBuilder
                         .queryParam("KEY", niceAPIKey)
                         .queryParam("SCHUL_NM", name)
                         .build()
                 }
-                .accept(MediaType.APPLICATION_JSON)
+                .accept(MediaType.ALL)
                 .retrieve()
                 .body(String::class.java)
-            val json = ignoreJsonParser.decodeFromString<SchoolInfoResponse>(response!!)
-            if(json.head.RESULT.CODE != "INFO-000")
+            val parser = Json{ignoreUnknownKeys=true}
+            val json = parser.decodeFromString<SchoolInfoResponse>(response!!)
+            if(json.schoolInfo[0].head?.get(1)?.RESULT?.CODE != "INFO-000")
             {
-                logger.error(json.head.RESULT.MESSAGE)
+                logger.error(json.schoolInfo[0].head?.get(1)?.RESULT?.MESSAGE)
                 return null
             }
-            return json.row
+            return json.schoolInfo[1].row
         }
         catch (e: Exception){
             e.printStackTrace()
             return null
         }
     }
-    fun getSchoolClassInfo(schoolId: String): List<ClassRow>? {
+    fun getSchoolClassInfo(schoolId: String,region:String): List<ClassRow>? {
         val response = restClient.get()
             .uri{ uriBuilder ->
                 uriBuilder
-                    .path("https://open.neis.go.kr/hub/classInfo")
-                    .queryParam("Type","json")
+                    .scheme("https")
+                    .host("open.neis.go.kr")
+                    .path("/hub/classInfo")
+                    .queryParam("TYPE","json")
                     .queryParam("pIndex",1)
                     .queryParam("pSize",100)
                     .queryParam("SD_SCHUL_CODE", schoolId)
+                    .queryParam("ATPT_OFCDC_SC_CODE", region)
+                    .queryParam("KEY", niceAPIKey)
                     .queryParam("AY", LocalDate.now().year)
                     .build()
             }
-            .accept(MediaType.APPLICATION_JSON)
+            .accept(MediaType.ALL)
         .retrieve()
         .body(String::class.java)
-        var json = ignoreJsonParser.decodeFromString<ClassInfoResponse>(response!!)
+        val parser = Json{ignoreUnknownKeys=true}
+        var json = parser.decodeFromString<ClassInfoResponse>(response!!)
         if(json.classInfo[0].row?.size == 0){
             val response = restClient.get()
                 .uri{ uriBuilder ->
                     uriBuilder
-                        .path("https://open.neis.go.kr/hub/classInfo")
+                        .scheme("https")
+                        .host("open.neis.go.kr")
+                        .path("/hub/schoolInfo")
                         .queryParam("Type","json")
                         .queryParam("pIndex",1)
                         .queryParam("pSize",100)
+                        .queryParam("KEY", niceAPIKey)
                         .queryParam("SD_SCHUL_CODE", schoolId)
                         .queryParam("AY", LocalDate.now().year-1)
                         .build()
                 }
-                .accept(MediaType.APPLICATION_JSON)
+                .accept(MediaType.ALL)
                 .retrieve()
                 .body(String::class.java)
-            json = ignoreJsonParser.decodeFromString<ClassInfoResponse>(response!!)
+            val parser = Json{ignoreUnknownKeys=true}
+            json = parser.decodeFromString<ClassInfoResponse>(response!!)
         }
-        if((json.classInfo[0].head?.get(0)?.RESULT?.CODE ?: "") != "INFO-000"){
+        if((json.classInfo[0].head?.get(1)?.RESULT?.CODE ?: "") != "INFO-000"){
             return null
         }
-        return json.classInfo[0].row
+        return json.classInfo[1].row
 
     }
 }
