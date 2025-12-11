@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Value
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
+import org.springframework.util.LinkedMultiValueMap
 import org.springframework.web.client.RestClient
 import java.util.Base64
 
@@ -19,6 +20,7 @@ import java.util.Base64
 class AuthService(
     @Value("\${OAUTH_CLIENT_ID:blub}") val googleOauthClientId: String,
     @Value("\${OAUTH_CLIENT_SECRET:blubblub}") val googleOAuthClientSecret: String,
+    @Value("\${CLIENT_REDIRECT_URI:postmessage}") val clientRedirectUri: String,
     var userInfoRepository: UserInfoRepository,
     var refreshTokenRepository: RefreshTokenRepository,
     var jwtUtil: JwtUtil,
@@ -28,17 +30,17 @@ class AuthService(
 
 
     fun getUserPayloadFromGoogleOauth(code: String): Map<String, Any> {
-        val body = mapOf(
-            "code" to code,
-            "client_id" to googleOauthClientId,
-            "client_secret" to googleOAuthClientSecret,
-            "redirect_uri" to "http://localhost:8080/login/oauth2/code/google",
-            "grant_type" to "authorization_code"
-        )
+        val body = LinkedMultiValueMap<String, String>().apply {
+            add("code", code)
+            add("client_id", googleOauthClientId)
+            add("client_secret", googleOAuthClientSecret)
+            add("redirect_uri", clientRedirectUri)
+            add("grant_type", "authorization_code")
+        }
 
         val res = restClient.post()
             .uri("https://oauth2.googleapis.com/token")
-            .contentType(MediaType.APPLICATION_JSON)
+            .contentType(MediaType.APPLICATION_FORM_URLENCODED)
             .body(body)
             .retrieve()
             .body(Map::class.java) ?: throw IllegalStateException("no response")
@@ -46,20 +48,28 @@ class AuthService(
         val idToken = res["id_token"] as? String ?: throw IllegalStateException("id_token missing")
         return decodeIdToken(idToken)
     }
+
     fun createUserFromIdEmailRaw(id:String,email:String): UserInfoEntity {
         val u = userService.createUserFromRawStringId(id,email)
         return u
     }
-
+    var idx= 0
     fun signIn(code: String): SignResponseDto? {
         try {
             val payload = getUserPayloadFromGoogleOauth(code)
             val user = userService.findOrCreateUserFromGoogleOauth(payload)
             val token = jwtUtil.createToken(user.id)
             val refresh = jwtUtil.createRefreshToken(user.id)
+            println(token)
+            println(refresh)
             return SignResponseDto(token, refresh)
         }
         catch (e: Exception) {
+            println("터졌썪 " + idx++)
+            println(e)
+            println(e.stackTrace)
+            println(e.message)
+            println(e.localizedMessage)
             return null
         }
     }

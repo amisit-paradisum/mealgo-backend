@@ -32,7 +32,7 @@ class UserService(
             UserInfoEntity().apply { this.email = email;this.id = id }
         }
 
-        if (user.email == null && email != null)
+        if (user.email == null)
             user.email = email
 
         return userInfoRepository.save(user)

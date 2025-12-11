@@ -26,7 +26,7 @@ class CorsHeaderAdder : Filter {
         response.setHeader("Access-Control-Allow-Methods", "POST, GET, PUT, OPTIONS, DELETE, PATCH")
 
         // 3. 허용할 헤더 설정
-        response.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, Accept, X-Requested-With")
+        response.setHeader("Access-Control-Allow-Headers", "*")
 
         // 4. Preflight 요청 캐시 시간 (선택 사항, 성능 개선)
         response.setHeader("Access-Control-Max-Age", "3600")

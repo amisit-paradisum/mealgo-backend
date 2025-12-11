@@ -12,7 +12,6 @@ class JwtAuthFilter(private val jwtProvider: JwtUtil) : OncePerRequestFilter() {
 
     override fun doFilterInternal(request: HttpServletRequest, response: HttpServletResponse, chain: FilterChain) {
         val token = extractJwtFromHeader(request)
-
         if (token != null && jwtProvider.validateToken(token)) {
             val authentication = getAuthentication(token)
             SecurityContextHolder.getContext().authentication = authentication
