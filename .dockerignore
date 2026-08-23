@@ -55,3 +55,8 @@ LICENSE
 
 # Logs
 *.log
+
+.env
+*.env
+*.pem
+*.key

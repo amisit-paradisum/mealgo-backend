@@ -33,6 +33,8 @@ class SecurityConfig(
                 //it.requestMatchers("/login/**").permitAll()
                 .requestMatchers("/swagger", "/swagger-ui.html", "/swagger-ui/**", "/api-docs", "/api-docs/**", "/v3/api-docs/**").permitAll()
                 it.requestMatchers("/index.html","/management/**").permitAll()
+                it.requestMatchers("/api/meal/metrics", "/api/meal/metrics/**").permitAll()
+                it.requestMatchers("/api/meal/cached", "/api/meal/cached/**").permitAll()
                 .anyRequest().authenticated()
             }
             .addFilterBefore(JwtAuthFilter(jwtProvider), UsernamePasswordAuthenticationFilter::class.java)
