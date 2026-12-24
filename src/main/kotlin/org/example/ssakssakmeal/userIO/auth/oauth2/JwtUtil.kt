@@ -67,7 +67,7 @@ class JwtUtil {
     }
     fun createRefreshExpireDate(): Date{
         val now = ZonedDateTime.now(ZoneOffset.UTC)
-        val expiry = now.plusMinutes(expirationMillis.toLong())
+        val expiry = now.plusMinutes(refreshTokenExpirations.toLong())
         val expiryDate = Date.from(expiry.toInstant())
         return expiryDate
     }

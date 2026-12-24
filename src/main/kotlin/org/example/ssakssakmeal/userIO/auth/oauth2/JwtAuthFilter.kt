@@ -12,7 +12,7 @@ class JwtAuthFilter(private val jwtProvider: JwtUtil) : OncePerRequestFilter() {
 
     override fun doFilterInternal(request: HttpServletRequest, response: HttpServletResponse, chain: FilterChain) {
         val token = extractJwtFromHeader(request)
-        if (token != null && jwtProvider.validateToken(token)) {
+        if (token != null) {
             val authentication = getAuthentication(token)
             SecurityContextHolder.getContext().authentication = authentication
         }
@@ -20,11 +20,23 @@ class JwtAuthFilter(private val jwtProvider: JwtUtil) : OncePerRequestFilter() {
         chain.doFilter(request, response)
     }
 
+    private fun chooseToken(a:String?,b:String?):String?{
+        if(a!=null && jwtProvider.validateToken(a)) {
+            return a;
+        }
+        if(b!=null && jwtProvider.validateToken(b)) {
+            return b;
+        }
+        return null;
+    }
     private fun extractJwtFromHeader(request: HttpServletRequest): String? {
         val bearer = request.getHeader("Authorization")
-        return if (bearer != null && bearer.startsWith("Bearer ")) {
-            bearer.substring(7)
-        } else null
+            ?.takeIf { it.startsWith("Bearer ") }
+            ?.substring(7);
+        val cookieToken = request.cookies
+            ?.firstOrNull{ it.name == "refreshToken" }
+            ?.value
+        return chooseToken(cookieToken, bearer)
     }
 
     private fun getAuthentication(token: String): Authentication {

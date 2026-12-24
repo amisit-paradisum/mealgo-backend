@@ -62,6 +62,7 @@ class AuthService(
             val refresh = jwtUtil.createRefreshToken(user.id)
             println(token)
             println(refresh)
+            refreshTokenRepository.save(RefreshTokenEntity(refresh,jwtUtil.createRefreshExpireDate()))
             return SignResponseDto(token, refresh)
         }
         catch (e: Exception) {
